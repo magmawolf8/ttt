@@ -59,4 +59,4 @@ Documentation is Markdown, readable directly in the repository.
 | `models/`, `vendor/` | Downloaded checkpoints and dependencies; ignored by Git |
 | `datasets/`, `runs/` | Local demonstrations and complete experiment outputs; ignored by Git |
 
-Keep new experiments in fresh directories under `runs/` and datasets under `datasets/`. Preserve original observations and logs when summarizing results. The documentation includes a small, attributed evidence bundle; full recordings and checkpoints stay in local or shared artifact storage.
+Keep new experiments in fresh directories under `runs/` and datasets under `datasets/`. Preserve original observations and logs when summarizing results. The documentation includes an attributed evidence bundle; full recordings and checkpoints stay in local or shared artifact storage.
