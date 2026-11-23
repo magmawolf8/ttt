@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 from card_sim import CardSim
+from end_effector import build_gripper, manifest as end_effector_manifest
 from episode_diagnostics import EpisodeDiagnostics
 from libero_runtime import ROOT, policy_observation
 from panda_card_sim import PandaCardEnv
@@ -75,6 +76,49 @@ class OriginalSuctionGripper(GripperModel):
 GRIPPER_MAPPING["OriginalSuctionCup"] = OriginalSuctionGripper
 
 
+class HybridGripper(GripperModel):
+    """Onshape R4 hybrid tool: rack-and-pinion jaws and a vacuum pad on one command.
+
+    Positive closes the jaws and turns the vacuum on; nonpositive opens and turns
+    it off. The jaws move at the native Panda gripper's normalized rate.
+    """
+    def __init__(self, idn=0):
+        # Bolt pattern rotated -90 deg from the Franka Hand orientation (robosuite's
+        # standard gripper mount). With the pad down, this keeps link6/link7 26 mm
+        # above the table at pickup; the hand orientation puts link7 into the table.
+        path = build_gripper(ROOT / "runs/panda_hybrid_assets/gripper.xml", mount_quat="0.707107 0 0 -0.707107")
+        super().__init__(str(path), idn=idn)
+
+    @property
+    def speed(self):
+        return 0.01
+
+    @property
+    def dof(self):
+        return 1
+
+    @property
+    def init_qpos(self):
+        low, high = end_effector_manifest()["jaws"]["travel_per_jaw_m"]
+        return np.full(2, (low + high) / 2)  # matches the initial zero command
+
+    @property
+    def _important_geoms(self):
+        return {"left_finger": ["left_finger_collision", "left_pad_collision"],
+                "right_finger": ["right_finger_collision", "right_pad_collision"],
+                "left_fingerpad": ["left_pad_collision"], "right_fingerpad": ["right_pad_collision"]}
+
+    def format_action(self, action):
+        if np.asarray(action).shape != (1,) or not np.isfinite(action).all():
+            raise ValueError("Hybrid gripper expects one finite gripper command")
+        step = self.speed if action[0] > 0 else -self.speed
+        self.current_action = np.clip(self.current_action + step, -1., 1.)
+        return self.current_action
+
+
+GRIPPER_MAPPING["HybridR4"] = HybridGripper
+
+
 class OriginalSuctionMechanism:
     """Bind the exact existing CardSim suction methods to Panda's model/data.
 
@@ -97,6 +141,8 @@ class OriginalSuctionMechanism:
         self.card, self.card_geom = env.card_id, env.card_geom_id
         self.eq = self.model.equality("suction_weld").id
         self.suction_config = json.loads((ROOT / "assets/runtime_config.json").read_text())["suction"]
+        # Footprint rule uses the mounted pad's radius (equal to the config for the original cup).
+        self.suction_config["cup_radius_m"] = float(self.model.geom_size[self.cup_geom][0])
         self.data.eq_active[self.eq] = False
         self.suction = False
         self.suction_state = "off"
@@ -105,9 +151,9 @@ class OriginalSuctionMechanism:
 
 
 class PandaSuctionEnv(PandaCardEnv):
-    def __init__(self, seed=42):
+    def __init__(self, seed=42, gripper_type="OriginalSuctionCup"):
         self.suction_tool = None
-        super().__init__(seed, gripper_type="OriginalSuctionCup")
+        super().__init__(seed, gripper_type=gripper_type)
 
     def _load_model(self):
         super()._load_model()
@@ -137,6 +183,19 @@ class PandaSuctionEnv(PandaCardEnv):
         # pretrained checkpoint ignores state, as recorded in its manifest.
         fingers = np.array([0., 0.] if self.suction_tool.suction else [.04, -.04])
         return policy_observation({**obs, "robot0_gripper_qpos": fingers}, prompt)
+
+
+class PandaHybridEnv(PandaSuctionEnv):
+    """Hybrid jaw + vacuum tool, with the 7th action driving both together.
+
+    The pad faces sideways from the tool axis. With the pad down, the Panda
+    reaches the reset pose with the tool axis pointing back toward its base (-x);
+    pointing it away from the base is outside the arm's reachable orientations.
+    """
+    reset_rotation = np.diag([-1., 1., -1.])
+
+    def __init__(self, seed=42):
+        super().__init__(seed, gripper_type="HybridR4")
 
 
 class PandaSuctionDiagnostics:

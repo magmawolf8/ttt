@@ -21,6 +21,8 @@ from robosuite.models.tasks import ManipulationTask
 
 
 class PandaCardEnv(SingleArmEnv):
+    reset_rotation = np.diag([1., -1., -1.])  # initial tool-site orientation, z down
+
     def __init__(self, seed=42, gripper_type="default"):
         self.scene_seed = seed
         self.physics_observer = None
@@ -122,7 +124,7 @@ class PandaCardEnv(SingleArmEnv):
         jp = np.zeros((3, model.nv))
         jr = np.zeros_like(jp)
         target = np.array([.45, 0., .23])
-        down = np.diag([1., -1., -1.])
+        down = self.reset_rotation
         for _ in range(250):
             mujoco.mj_forward(model, data)
             rotation = data.site_xmat[robot.eef_site_id].reshape(3, 3)

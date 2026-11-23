@@ -1,20 +1,38 @@
-"""Interactive MuJoCo scene viewer (close its window to stop)."""
+"""Interactive MuJoCo scene viewer (close its window to stop). On macOS run with mjpython.
+
+Default: the original UR7e + suction cup scene. --hybrid: Panda with the hybrid
+jaw + vacuum end effector, holding its reset pose with the tool open.
+"""
+import argparse
 import time
 import mujoco.viewer
-from card_sim import CardSim
 
 if __name__ == "__main__":
-    sim=CardSim()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hybrid", action="store_true")
+    parser.add_argument("--seed", type=int, default=44)
+    args = parser.parse_args()
+    if args.hybrid:
+        from panda_suction import PandaHybridEnv
+        env = PandaHybridEnv(args.seed)
+        env.reset()
+        model, data, close = env.sim.model._model, env.sim.data._data, env.close
+        step = lambda: env.step([0.] * 6 + [-1.])  # 20 Hz control step, holds pose
+    else:
+        from card_sim import CardSim
+        sim = CardSim()
+        model, data, close = sim.model, sim.data, sim.close
+        step = lambda: sim.step_physics(5)
     try:
-        with mujoco.viewer.launch_passive(sim.model,sim.data) as viewer:
+        with mujoco.viewer.launch_passive(model, data) as viewer:
             viewer.cam.lookat[:]=[.35,0,.25]
             viewer.cam.distance=1.5
             viewer.cam.azimuth=135
             viewer.cam.elevation=-30
             while viewer.is_running():
                 start=time.monotonic()
-                sim.step_physics(5)
+                step()
                 viewer.sync()
                 time.sleep(max(0,.01-(time.monotonic()-start)))
     finally:
-        sim.close()
+        close()

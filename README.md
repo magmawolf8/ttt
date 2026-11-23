@@ -55,7 +55,7 @@ Documentation is Markdown, readable directly in the repository.
 | `tools/` | Setup helpers, policy conversion and experiment diagnostics |
 | `assets/` | Runtime scene, camera/controller profiles and suction configuration |
 | `docs/` | Markdown guides, historical findings, selected evidence and comparison media |
-| `end_effector/` | Separate end-effector design study and its supporting assets |
+| `end_effector/` | Onshape STEP export of the [hybrid jaw + vacuum end effector](docs/end-effector.md); converted meshes are in `assets/end_effector/` |
 | `models/`, `vendor/` | Downloaded checkpoints and dependencies; ignored by Git |
 | `datasets/`, `runs/` | Local demonstrations and complete experiment outputs; ignored by Git |
 

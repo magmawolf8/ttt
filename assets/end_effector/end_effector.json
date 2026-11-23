@@ -1,0 +1,969 @@
+{
+ "source": {
+  "onshape": {
+   "document": "3874d77147b84a0d86c284b4",
+   "workspace": "5daf7b810f50e3db92b0cee2",
+   "element": "01783236ac92a2283f6825d8",
+   "name": "R4 compact assembly - 20 mm"
+  },
+  "step_directory": "end_effector/R4 compact assembly - 20 mm",
+  "parts_converted": 112,
+  "skipped_route_references": [
+   "REF_servo_cable",
+   "BUY_PISCO_UB0425_20_B_tube_route"
+  ],
+  "deflection_mm": 0.1
+ },
+ "frame": "assembly frame = flange frame: origin on the flange face, +z along the tool axis, jaws travel along x",
+ "mass_note": "Estimated: STEP export has no materials. See density_g_cm3 per part; XL330 uses catalogue mass.",
+ "bodies": {
+  "base": {
+   "mass_kg": 0.2568945861156321,
+   "com_m": [
+    0.000462030047014788,
+    0.007302813915240883,
+    0.020376625557821666
+   ],
+   "fullinertia": [
+    0.00020566338572135142,
+    0.00020801859265546108,
+    0.0002495061468492172,
+    2.2661291720817083e-06,
+    8.614448631193583e-07,
+    -2.223098925090023e-05
+   ]
+  },
+  "jaw_left": {
+   "mass_kg": 0.03471130336548371,
+   "com_m": [
+    -0.01902314797419046,
+    0.019482884758602846,
+    0.04133577020796963
+   ],
+   "fullinertia": [
+    7.85034987374325e-06,
+    1.0025381468594007e-05,
+    6.911073472218701e-06,
+    1.5112443890301508e-06,
+    -1.223656985141183e-06,
+    5.27355691944612e-07
+   ]
+  },
+  "jaw_right": {
+   "mass_kg": 0.03471130336548475,
+   "com_m": [
+    0.019023145006804517,
+    0.01948288475860315,
+    0.03555493563257235
+   ],
+   "fullinertia": [
+    9.0323806905423e-06,
+    1.120741167214976e-05,
+    6.911072858975275e-06,
+    -1.5112443037320829e-06,
+    -3.767988625352295e-07,
+    -1.9602170164689837e-06
+   ]
+  }
+ },
+ "panda_interface_mass_kg": 0.08074238844143317,
+ "meshes": [
+  {
+   "name": "base_00",
+   "file": "meshes/base_00.stl",
+   "group": "base",
+   "rgb": [
+    0.122,
+    0.141,
+    0.161
+   ]
+  },
+  {
+   "name": "base_01",
+   "file": "meshes/base_01.stl",
+   "group": "base",
+   "rgb": [
+    0.18,
+    0.478,
+    0.569
+   ]
+  },
+  {
+   "name": "base_02",
+   "file": "meshes/base_02.stl",
+   "group": "base",
+   "rgb": [
+    0.212,
+    0.231,
+    0.259
+   ]
+  },
+  {
+   "name": "base_03",
+   "file": "meshes/base_03.stl",
+   "group": "base",
+   "rgb": [
+    0.62,
+    0.42,
+    0.722
+   ]
+  },
+  {
+   "name": "base_04",
+   "file": "meshes/base_04.stl",
+   "group": "base",
+   "rgb": [
+    0.659,
+    0.69,
+    0.722
+   ]
+  },
+  {
+   "name": "base_05",
+   "file": "meshes/base_05.stl",
+   "group": "base",
+   "rgb": [
+    0.922,
+    0.631,
+    0.22
+   ]
+  },
+  {
+   "name": "jaw_left_06",
+   "file": "meshes/jaw_left_06.stl",
+   "group": "jaw_left",
+   "rgb": [
+    0.122,
+    0.141,
+    0.161
+   ]
+  },
+  {
+   "name": "jaw_left_07",
+   "file": "meshes/jaw_left_07.stl",
+   "group": "jaw_left",
+   "rgb": [
+    0.212,
+    0.231,
+    0.259
+   ]
+  },
+  {
+   "name": "jaw_left_08",
+   "file": "meshes/jaw_left_08.stl",
+   "group": "jaw_left",
+   "rgb": [
+    0.659,
+    0.69,
+    0.722
+   ]
+  },
+  {
+   "name": "jaw_left_09",
+   "file": "meshes/jaw_left_09.stl",
+   "group": "jaw_left",
+   "rgb": [
+    0.922,
+    0.631,
+    0.22
+   ]
+  },
+  {
+   "name": "jaw_right_10",
+   "file": "meshes/jaw_right_10.stl",
+   "group": "jaw_right",
+   "rgb": [
+    0.122,
+    0.141,
+    0.161
+   ]
+  },
+  {
+   "name": "jaw_right_11",
+   "file": "meshes/jaw_right_11.stl",
+   "group": "jaw_right",
+   "rgb": [
+    0.212,
+    0.231,
+    0.259
+   ]
+  },
+  {
+   "name": "jaw_right_12",
+   "file": "meshes/jaw_right_12.stl",
+   "group": "jaw_right",
+   "rgb": [
+    0.659,
+    0.69,
+    0.722
+   ]
+  },
+  {
+   "name": "jaw_right_13",
+   "file": "meshes/jaw_right_13.stl",
+   "group": "jaw_right",
+   "rgb": [
+    0.922,
+    0.631,
+    0.22
+   ]
+  },
+  {
+   "name": "panda_interface_14",
+   "file": "meshes/panda_interface_14.stl",
+   "group": "panda_interface",
+   "rgb": [
+    0.18,
+    0.478,
+    0.569
+   ]
+  },
+  {
+   "name": "panda_interface_15",
+   "file": "meshes/panda_interface_15.stl",
+   "group": "panda_interface",
+   "rgb": [
+    0.659,
+    0.69,
+    0.722
+   ]
+  }
+ ],
+ "collision": {
+  "palm_mesh": "meshes/palm_collision.stl",
+  "adapter_cylinder": {
+   "radius_m": 0.036,
+   "z_m": [
+    0.0,
+    0.006
+   ]
+  },
+  "finger_box_left": {
+   "min_m": [
+    -0.018,
+    0.0225,
+    0.0665
+   ],
+   "max_m": [
+    -0.011,
+    0.0305,
+    0.095
+   ]
+  },
+  "pad_box_left": {
+   "min_m": [
+    -0.011,
+    0.0225,
+    0.075
+   ],
+   "max_m": [
+    -0.01,
+    0.0305,
+    0.095
+   ]
+  }
+ },
+ "jaws": {
+  "axis": "left jaw closes along +x, right along -x, coupled by the M1 Z20 pinion",
+  "pinion_pitch_radius_m": 0.01,
+  "exported_opening_m": 0.02,
+  "travel_per_jaw_m": [
+   -0.015,
+   0.01
+  ],
+  "opening_range_m": [
+   0.0,
+   0.05
+  ]
+ },
+ "vacuum_pad": {
+  "model": "PISCO VPMB15RS-4J (drawing envelope)",
+  "face_center_m": [
+   0.0,
+   0.06999999999999881,
+   0.05599999999999998
+  ],
+  "normal": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "radius_m": 0.00750000000000304,
+  "pad_depth_m": 0.008999999999998815,
+  "fitting_start_y_m": 0.042
+ },
+ "parts": {
+  "BUY_Accu_SSB_M5_12_A2_CUP_NO_WASHER": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0033797818272248937
+  },
+  "BUY_Accu_SSH_M3_6_4_A4_BL_shoulder_screw": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0014796901398407931
+  },
+  "BUY_DIN7984_M6x10_PANDA_MATING_0": {
+   "body": "base",
+   "panda_interface": true,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.004685685442829176
+  },
+  "BUY_DIN7984_M6x10_PANDA_MATING_1": {
+   "body": "base",
+   "panda_interface": true,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0046856854428291754
+  },
+  "BUY_DIN7984_M6x10_PANDA_MATING_2": {
+   "body": "base",
+   "panda_interface": true,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.004685685442829176
+  },
+  "BUY_DIN7984_M6x10_PANDA_MATING_3": {
+   "body": "base",
+   "panda_interface": true,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.004685685442829176
+  },
+  "BUY_DOLD_MGN7C_actual_left (1)": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0006142451089222809
+  },
+  "BUY_DOLD_MGN7C_actual_left (2)": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.002169107483559793
+  },
+  "BUY_DOLD_MGN7C_actual_left (3)": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00916536025903806
+  },
+  "BUY_DOLD_MGN7C_actual_left (4)": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0006142451089230679
+  },
+  "BUY_DOLD_MGN7C_actual_left": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0021691074835598167
+  },
+  "BUY_DOLD_MGN7C_actual_right (1)": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.002169107483559816
+  },
+  "BUY_DOLD_MGN7C_actual_right (2)": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0006142451089230175
+  },
+  "BUY_DOLD_MGN7C_actual_right (3)": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.009165360259038626
+  },
+  "BUY_DOLD_MGN7C_actual_right (4)": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0006142451089222826
+  },
+  "BUY_DOLD_MGN7C_actual_right": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.002169107483559794
+  },
+  "BUY_DOLD_MGN7R_Z_100_E5_derived_vendor": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.02273232520008295
+  },
+  "BUY_EZO_MR84ZZ_4x8x3_dimensioned": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0008878140839044752
+  },
+  "BUY_ISO4032_M2_rail_-15": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0001305335750328113
+  },
+  "BUY_ISO4032_M2_rail_-30": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00013053357503281122
+  },
+  "BUY_ISO4032_M2_rail_-45": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00013053357503281138
+  },
+  "BUY_ISO4032_M2_rail_15": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00013053357503321333
+  },
+  "BUY_ISO4032_M2_rail_30": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00013053357503321333
+  },
+  "BUY_ISO4032_M2_rail_45": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0001305335750332135
+  },
+  "BUY_ISO4032_M2_retainer_-7": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00013053357503321335
+  },
+  "BUY_ISO4032_M2_retainer_7": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00013053357503321333
+  },
+  "BUY_ISO4032_M3_bridge_-17": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00035135831543268374
+  },
+  "BUY_ISO4032_M3_bridge_17": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00035135831543204774
+  },
+  "BUY_ISO4032_M3_pinion_captive": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003513583154321357
+  },
+  "BUY_ISO4032_M3_stop_-1": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003513583154320482
+  },
+  "BUY_ISO4032_M3_stop_1": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003513583154320482
+  },
+  "BUY_ISO4032_M3_tubeclamp_-5.5": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003513583154320491
+  },
+  "BUY_ISO4032_M3_tubeclamp_5.5": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00035135831543204915
+  },
+  "BUY_ISO4762_M2x10_rail_-15": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00042467107013430743
+  },
+  "BUY_ISO4762_M2x10_rail_-30": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0004246710701343074
+  },
+  "BUY_ISO4762_M2x10_rail_-45": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0004246710701343072
+  },
+  "BUY_ISO4762_M2x10_rail_15": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0004246710701343074
+  },
+  "BUY_ISO4762_M2x10_rail_30": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0004246710701343074
+  },
+  "BUY_ISO4762_M2x10_rail_45": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0004246710701343072
+  },
+  "BUY_ISO4762_M2x4_retainer_-7": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.000276702056150228
+  },
+  "BUY_ISO4762_M2x4_retainer_7": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.000276702056150228
+  },
+  "BUY_ISO4762_M2x8_block_left_-16_29.5": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00037534806547294755
+  },
+  "BUY_ISO4762_M2x8_block_left_-16_41.5": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003753480654729476
+  },
+  "BUY_ISO4762_M2x8_block_left_-8_29.5": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00037534806547294755
+  },
+  "BUY_ISO4762_M2x8_block_left_-8_41.5": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003753480654729476
+  },
+  "BUY_ISO4762_M2x8_block_right_16_29.5": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00037534806547294755
+  },
+  "BUY_ISO4762_M2x8_block_right_16_41.5": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003753480654729476
+  },
+  "BUY_ISO4762_M2x8_block_right_8_29.5": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00037534806547294755
+  },
+  "BUY_ISO4762_M2x8_block_right_8_41.5": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003753480654729476
+  },
+  "BUY_ISO4762_M3x10_bridge_-17": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0011143916365675965
+  },
+  "BUY_ISO4762_M3x10_bridge_17": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0011143916365675965
+  },
+  "BUY_ISO4762_M3x12_tubeclamp_-5.5": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0012253683970556563
+  },
+  "BUY_ISO4762_M3x12_tubeclamp_5.5": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0012253683970556563
+  },
+  "BUY_ISO4762_M3x8_palm_0": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.001003414876079537
+  },
+  "BUY_ISO4762_M3x8_palm_1": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.001003414876079537
+  },
+  "BUY_ISO4762_M3x8_palm_2": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.001003414876079537
+  },
+  "BUY_ISO4762_M3x8_palm_3": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.001003414876079537
+  },
+  "BUY_ISO7380_M3x6_stop_-1": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0006634468183877409
+  },
+  "BUY_ISO7380_M3x6_stop_1": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0006634468183877409
+  },
+  "BUY_M2_spacer_OD5_ID2_2_T1_left_-16_29.5": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00012429397174662656
+  },
+  "BUY_M2_spacer_OD5_ID2_2_T1_left_-16_41.5": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00012429397174662656
+  },
+  "BUY_M2_spacer_OD5_ID2_2_T1_left_-8_29.5": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00012429397174662656
+  },
+  "BUY_M2_spacer_OD5_ID2_2_T1_left_-8_41.5": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00012429397174662654
+  },
+  "BUY_M2_spacer_OD5_ID2_2_T1_right_16_29.5": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00012429397174662656
+  },
+  "BUY_M2_spacer_OD5_ID2_2_T1_right_16_41.5": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00012429397174662656
+  },
+  "BUY_M2_spacer_OD5_ID2_2_T1_right_8_29.5": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00012429397174662656
+  },
+  "BUY_M2_spacer_OD5_ID2_2_T1_right_8_41.5": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00012429397174662656
+  },
+  "BUY_M3_washer_T0_5_bridge_-17": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00011948497879214398
+  },
+  "BUY_M3_washer_T0_5_bridge_17": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00011948497879214398
+  },
+  "BUY_PISCO_VPMB15RS_4J_drawing_envelope (1)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.5,
+   "mass_kg": 0.0014455253197337337
+  },
+  "BUY_PISCO_VPMB15RS_4J_drawing_envelope": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.5,
+   "mass_kg": 0.0035295789357402464
+  },
+  "BUY_ROBOTIS_M2x8_horn_-6_35.5": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003753480654729476
+  },
+  "BUY_ROBOTIS_M2x8_horn_0_29.5": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00037534806547294755
+  },
+  "BUY_ROBOTIS_M2x8_horn_0_41.5": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00037534806547294755
+  },
+  "BUY_ROBOTIS_M2x8_horn_6_35.5": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003753480654729476
+  },
+  "BUY_ROBOTIS_PHS_M2x8_TAP_motor_-8_58.0": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.00037534806547294766
+  },
+  "BUY_ROBOTIS_PHS_M2x8_TAP_motor_8_58.0": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 0.0003753480654729476
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (1)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 3.577825089785017e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (10)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 0.00012102638179733184
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (11)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 0.0023423966897930452
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (12)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 0.0006526131262215466
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (13)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 2.189476568542714e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (14)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 4.5610052988639855e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (15)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 4.5610052988639835e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (16)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 0.00012102638179733183
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (17)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 7.776458801017887e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (18)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 7.394475940039699e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (19)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 4.327189262406135e-06
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (2)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 4.3271892624061405e-06
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (20)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 2.189476568542714e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (3)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 4.561005298863989e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (4)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 4.5610052988640194e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (5)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 7.776458801015067e-05
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (6)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 0.0005254415363391175
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (7)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 4.3271892624061346e-06
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (8)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 0.010794440620239779
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual (9)": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 4.3271892624061405e-06
+  },
+  "BUY_ROBOTIS_XL330_M288_T_actual": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1307712882664813,
+   "mass_kg": 0.0029342645771182315
+  },
+  "M01_Panda_ISO9409_A50_adapter_AL6": {
+   "body": "base",
+   "panda_interface": true,
+   "density_g_cm3": 2.7,
+   "mass_kg": 0.05991954515979862
+  },
+  "M02_turned_spacer_ID4_05_OD4_85_L1_5_rear": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 6.584621122291518e-05
+  },
+  "M03_turned_spacer_ID4_05_OD4_85_L1_5_front": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 7.85,
+   "mass_kg": 6.584621122291518e-05
+  },
+  "M04_cut_soft_tube_liner_OD6_ID4": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.1,
+   "mass_kg": 0.00024190263432641412
+  },
+  "P02_Panda_trial_pilot_OD31_35": {
+   "body": "base",
+   "panda_interface": true,
+   "density_g_cm3": 1.2,
+   "mass_kg": 0.002080101510317832
+  },
+  "P03_integrated_palm_and_vacuum_bulkhead": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.2,
+   "mass_kg": 0.09961766810514747
+  },
+  "P04_integral_rack_jaw_left": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 1.2,
+   "mass_kg": 0.017804669772602397
+  },
+  "P04_integral_rack_jaw_right": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 1.2,
+   "mass_kg": 0.01780466977260292
+  },
+  "P05_silicone_pad_left": {
+   "body": "jaw_left",
+   "panda_interface": false,
+   "density_g_cm3": 1.1,
+   "mass_kg": 0.00017599999999999997
+  },
+  "P05_silicone_pad_right": {
+   "body": "jaw_right",
+   "panda_interface": false,
+   "density_g_cm3": 1.1,
+   "mass_kg": 0.00017599999999999997
+  },
+  "P06_supported_pinion_M1_Z20": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.2,
+   "mass_kg": 0.0020959344870613303
+  },
+  "P07_pinion_bearing_bridge": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.2,
+   "mass_kg": 0.0023890383126400315
+  },
+  "P08_bearing_front_retainer": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.2,
+   "mass_kg": 0.00022157041590255177
+  },
+  "P09_bolted_tube_wire_strain_relief": {
+   "body": "base",
+   "panda_interface": false,
+   "density_g_cm3": 1.2,
+   "mass_kg": 0.0008833368899902248
+  }
+ }
+}
