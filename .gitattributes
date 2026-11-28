@@ -1,8 +1,3 @@
 * text=auto eol=lf
 *.png binary
-*.jpg binary
-*.mp4 binary
-*.docx binary
 *.stl binary
-# Evidence hashes refer to original bytes, including their line endings.
-/docs/evidence/*.json -text whitespace=cr-at-eol
