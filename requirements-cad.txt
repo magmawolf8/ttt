@@ -1,5 +1,10 @@
-# One-off STEP -> mesh conversion for tools/convert_end_effector.py (Python 3.12).
-# Use a separate environment; the simulator does not need OpenCASCADE.
+# One-off asset generation (Python 3.12), in a separate environment; the simulator
+# does not need these. tools/convert_end_effector.py and tools/make_kr6_adapter.py
+# use OpenCASCADE; tools/convert_kr6.py uses trimesh + pycollada.
 cadquery-ocp==8.0.1.1.0
 numpy==2.5.5
 vtk==9.6.2
+trimesh==5.2.2
+pycollada==0.9.3
+PyYAML==6.0.4
+scipy==1.18.1

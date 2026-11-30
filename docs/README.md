@@ -15,6 +15,7 @@ below for the runnable configuration and its remaining reliability limits.
 | [Panda in the card scene](panda-card-mlx.md) | Same pretrained weights and original card/table, with a physical Panda gripper |
 | [Panda with original suction cup](panda-suction-mlx.md) | Seven-value action adapter, matching tool point, original seal physics and validation |
 | [Hybrid jaw + vacuum end effector](end-effector.md) | Onshape design in MuJoCo: conversion, jaw/vacuum model, one-command interface, Panda mount and checks |
+| [KUKA KR 6 R900-2](kr6.md) | Hardware arm: KUKA model, RSI-style 4 ms joint streaming and monitoring, flange adapter, placement study and checks |
 | [Architecture](architecture.md) | Policy/control interfaces, physics, and scoring |
 | [Post-training](post-training.md) | Demonstrations, training methods, checkpoint integration and evaluation |
 | [Local Panda post-training](panda-post-training.md) | MLX action-expert fine-tuning, suction demonstrations and training validation |

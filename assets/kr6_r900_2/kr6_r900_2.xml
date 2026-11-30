@@ -1,0 +1,98 @@
+<mujoco model="KUKA KR 6 R900-2">
+  <compiler angle="radian" autolimits="true" meshdir="meshes" />
+  <asset>
+    <mesh name="base_link_visual_0" file="base_link_visual_0.stl" />
+    <mesh name="base_link_visual_1" file="base_link_visual_1.stl" />
+    <mesh name="base_link_visual_2" file="base_link_visual_2.stl" />
+    <mesh name="base_link_visual_3" file="base_link_visual_3.stl" />
+    <mesh name="base_link_collision" file="base_link_collision.stl" />
+    <mesh name="link_1_visual_0" file="link_1_visual_0.stl" />
+    <mesh name="link_1_collision" file="link_1_collision.stl" />
+    <mesh name="link_2_visual_0" file="link_2_visual_0.stl" />
+    <mesh name="link_2_visual_1" file="link_2_visual_1.stl" />
+    <mesh name="link_2_collision" file="link_2_collision.stl" />
+    <mesh name="link_3_visual_0" file="link_3_visual_0.stl" />
+    <mesh name="link_3_collision" file="link_3_collision.stl" />
+    <mesh name="link_4_visual_0" file="link_4_visual_0.stl" />
+    <mesh name="link_4_visual_1" file="link_4_visual_1.stl" />
+    <mesh name="link_4_collision" file="link_4_collision.stl" />
+    <mesh name="link_5_visual_0" file="link_5_visual_0.stl" />
+    <mesh name="link_5_collision" file="link_5_collision.stl" />
+    <mesh name="link_6_visual_0" file="link_6_visual_0.stl" />
+    <mesh name="link_6_collision" file="link_6_collision.stl" />
+  </asset>
+  <worldbody>
+    <body name="base_link" gravcomp="1">
+      <geom name="base_link_visual_0" type="mesh" mesh="base_link_visual_0" pos="0 0 0" quat="1 0 0 0" group="1" contype="0" conaffinity="0" mass="0" rgba="0.004 0.004 0.004 1" />
+      <geom name="base_link_visual_1" type="mesh" mesh="base_link_visual_1" pos="0 0 0" quat="1 0 0 0" group="1" contype="0" conaffinity="0" mass="0" rgba="0.008 0.008 0.008 1" />
+      <geom name="base_link_visual_2" type="mesh" mesh="base_link_visual_2" pos="0 0 0" quat="1 0 0 0" group="1" contype="0" conaffinity="0" mass="0" rgba="0.275 0.275 0.275 1" />
+      <geom name="base_link_visual_3" type="mesh" mesh="base_link_visual_3" pos="0 0 0" quat="1 0 0 0" group="1" contype="0" conaffinity="0" mass="0" rgba="1 1 1 1" />
+      <geom name="base_link_collision" type="mesh" mesh="base_link_collision" pos="0 0 0" quat="1 0 0 0" group="3" mass="0" />
+      <inertial pos="-0.03713348309 2.660203358e-05 0.1086385079" quat="-0.4028541639 0.4082120036 0.5841195397 0.5743481923" mass="1.6916E1" diaginertia="0.1620920042 0.108811816 0.1846159151" />
+      <body name="link_1" pos="0 0 0.208" quat="6.123233996e-17 1 0 0" gravcomp="1">
+        <joint name="joint_1" type="hinge" axis="0.0 0.0 1.0" range="-2.967059725 2.967059725" armature="0.4" damping="0.5" actuatorgravcomp="true" actuatorfrcrange="-334.8 334.8" />
+        <geom name="link_1_visual_0" type="mesh" mesh="link_1_visual_0" pos="0 -2.547265342e-17 0.208" quat="6.123233996e-17 -1 0 0" group="1" contype="0" conaffinity="0" mass="0" rgba="0.906 0.906 0.906 1" />
+        <geom name="link_1_collision" type="mesh" mesh="link_1_collision" pos="0 -2.547265342e-17 0.208" quat="6.123233996e-17 -1 0 0" group="3" mass="0" />
+        <inertial pos="0.006410408745 -0.01626805371 -0.1065889377" quat="0.7162950241 0.1740064011 -0.6264401777 -0.2534085922" mass="8.4159999999999986E0" diaginertia="0.07406183855 0.08904783518 0.1103957066" />
+        <body name="link_2" pos="0.025 -0.0907 -0.192" quat="0.7071067812 0.7071067812 0 0" gravcomp="1">
+          <joint name="joint_2" type="hinge" axis="0.0 0.0 1.0" range="-3.316125575 0.7853981625" armature="0.4" damping="0.5" actuatorgravcomp="true" actuatorfrcrange="-260.6565297 260.6565297" />
+          <geom name="link_2_visual_0" type="mesh" mesh="link_2_visual_0" pos="-0.4 -0.025 -0.0907" quat="0.5 0.5 0.5 0.5" group="1" contype="0" conaffinity="0" mass="0" rgba="0.906 0.906 0.906 1" />
+          <geom name="link_2_visual_1" type="mesh" mesh="link_2_visual_1" pos="-0.4 -0.025 -0.0907" quat="0.5 0.5 0.5 0.5" group="1" contype="0" conaffinity="0" mass="0" rgba="0.914 0.051 0.016 1" />
+          <geom name="link_2_collision" type="mesh" mesh="link_2_collision" pos="-0.4 -0.025 -0.0907" quat="0.5 0.5 0.5 0.5" group="3" mass="0" />
+          <inertial pos="0.14741714 -0.00447731976 -0.07370278249" quat="0.5089510474 0.506949872 -0.497453206 0.4863239316" mass="1.67929E1" diaginertia="0.5483061182 0.08723094544 0.5885170961" />
+          <body name="link_3" pos="0.455 0 -0.0042" quat="1 0 0 0" gravcomp="1">
+            <joint name="joint_3" type="hinge" axis="0.0 0.0 1.0" range="-2.0943951 2.72271363" armature="0.2" damping="0.5" actuatorgravcomp="true" actuatorfrcrange="-137.8273753 137.8273753" />
+            <geom name="link_3_visual_0" type="mesh" mesh="link_3_visual_0" pos="-0.025 0.855 -0.0865" quat="0.7071067812 0.7071067812 0 0" group="1" contype="0" conaffinity="0" mass="0" rgba="0.906 0.906 0.906 1" />
+            <geom name="link_3_collision" type="mesh" mesh="link_3_collision" pos="-0.025 0.855 -0.0865" quat="0.7071067812 0.7071067812 0 0" group="3" mass="0" />
+            <inertial pos="0.0416506346 -0.0123254843 -0.06798628925" quat="0.4874030536 -0.5540548432 -0.5489250308 -0.3926102451" mass="5.988E0" diaginertia="0.04261164351 0.01892041629 0.04780021844" />
+            <body name="link_4" pos="0.196 -0.025 -0.0865" quat="0.5 0.5 -0.5 -0.5" gravcomp="1">
+              <joint name="joint_4" type="hinge" axis="0.0 0.0 1.0" range="-3.228859112 3.228859112" armature="0.04" damping="0.5" actuatorgravcomp="true" actuatorfrcrange="-43.28206902 43.28206902" />
+              <geom name="link_4_visual_0" type="mesh" mesh="link_4_visual_0" pos="-0.88 3.806918984e-17 0.221" quat="0.7071067812 6.494670422e-17 0.7071067812 -6.494670422e-17" group="1" contype="0" conaffinity="0" mass="0" rgba="0.906 0.906 0.906 1" />
+              <geom name="link_4_visual_1" type="mesh" mesh="link_4_visual_1" pos="-0.88 3.806918984e-17 0.221" quat="0.7071067812 6.494670422e-17 0.7071067812 -6.494670422e-17" group="1" contype="0" conaffinity="0" mass="0" rgba="0.914 0.051 0.016 1" />
+              <geom name="link_4_collision" type="mesh" mesh="link_4_collision" pos="-0.88 3.806918984e-17 0.221" quat="0.7071067812 6.494670422e-17 0.7071067812 -6.494670422e-17" group="3" mass="0" />
+              <inertial pos="0.001447969342 0.009426192931 -0.08164304521" quat="0.6949054244 -0.02861269506 -0.7185269736 -0.00259866863" mass="4.69985262E0" diaginertia="0.01048970755 0.04423898137 0.04721253436" />
+              <body name="link_5" pos="0 0.0505 -0.224" quat="0.5 -0.5 0.5 0.5" gravcomp="1">
+                <joint name="joint_5" type="hinge" axis="0.0 0.0 1.0" range="-2.0943951 2.0943951" armature="0.04" damping="0.5" actuatorgravcomp="true" actuatorfrcrange="-45.66960684 45.66960684" />
+                <geom name="link_5_visual_0" type="mesh" mesh="link_5_visual_0" pos="-0.445 0.88 -0.0505" quat="0.7071067812 0.7071067812 -2.164890141e-17 -2.164890141e-17" group="1" contype="0" conaffinity="0" mass="0" rgba="0.906 0.906 0.906 1" />
+                <geom name="link_5_collision" type="mesh" mesh="link_5_collision" pos="-0.445 0.88 -0.0505" quat="0.7071067812 0.7071067812 -2.164890141e-17 -2.164890141e-17" group="3" mass="0" />
+                <inertial pos="0.009320696925 0.0007834821429 -0.0264625496" quat="0.3079490447 -0.2822601836 -0.6475995845 -0.6372686661" mass="1.6128E0" diaginertia="0.001731775613 0.002219500805 0.002467090055" />
+                <body name="link_6" pos="0.0615 0 -0.0505" quat="0.5 0.5 -0.5 -0.5" gravcomp="1">
+                  <joint name="joint_6" type="hinge" axis="0.0 0.0 1.0" range="-6.108652375 6.108652375" armature="0.02" damping="0.5" actuatorgravcomp="true" actuatorfrcrange="-23.2939212 23.2939212" />
+                  <geom name="link_6_visual_0" type="mesh" mesh="link_6_visual_0" pos="-0.88 -1.941931457e-17 0.5065" quat="0.7071067812 4.329780281e-17 0.7071067812 -4.329780281e-17" group="1" contype="0" conaffinity="0" mass="0" rgba="0.004 0.004 0.004 1" />
+                  <geom name="link_6_collision" type="mesh" mesh="link_6_collision" pos="-0.88 -1.941931457e-17 0.5065" quat="0.7071067812 4.329780281e-17 0.7071067812 -4.329780281e-17" group="3" mass="0" />
+                  <inertial pos="0 0 -0.0117646049" quat="0.8186651525 0 0 0.5742711625" mass="7.34E-1" diaginertia="0.0001836982676 0.0001821362177 0.00029589" />
+                  <site name="flange" pos="0 0 -0.0285" quat="0.7071067812 0 0.7071067812 0" size="0.005" rgba="1 0 0 0" group="4" />
+                  <site name="tool0" pos="0 0 -0.0285" quat="6.123233996e-17 6.123233996e-17 1 6.123233996e-17" size="0.005" rgba="1 0 0 0" group="4" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base_link" body2="link_1" />
+    <exclude body1="link_1" body2="link_2" />
+    <exclude body1="link_2" body2="link_3" />
+    <exclude body1="link_3" body2="link_4" />
+    <exclude body1="link_4" body2="link_5" />
+    <exclude body1="link_5" body2="link_6" />
+    <exclude body1="link_4" body2="link_6" />
+    <exclude body1="link_2" body2="link_4" />
+  </contact>
+  <actuator>
+    <position name="joint_1_servo" joint="joint_1" kp="40000.0" ctrlrange="-2.967059725 2.967059725" />
+    <position name="joint_2_servo" joint="joint_2" kp="48000.0" ctrlrange="-3.316125575 0.7853981625" />
+    <position name="joint_3_servo" joint="joint_3" kp="11000.0" ctrlrange="-2.0943951 2.72271363" />
+    <position name="joint_4_servo" joint="joint_4" kp="600.0" ctrlrange="-3.228859112 3.228859112" />
+    <position name="joint_5_servo" joint="joint_5" kp="500.0" ctrlrange="-2.0943951 2.0943951" />
+    <position name="joint_6_servo" joint="joint_6" kp="200.0" ctrlrange="-6.108652375 6.108652375" />
+    <velocity name="joint_1_velocity" joint="joint_1" kv="850.0" ctrlrange="-6.283185307 6.283185307" />
+    <velocity name="joint_2_velocity" joint="joint_2" kv="1000.0" ctrlrange="-5.235987756 5.235987756" />
+    <velocity name="joint_3_velocity" joint="joint_3" kv="240.0" ctrlrange="-6.283185307 6.283185307" />
+    <velocity name="joint_4_velocity" joint="joint_4" kv="12.0" ctrlrange="-7.853981634 7.853981634" />
+    <velocity name="joint_5_velocity" joint="joint_5" kv="10.0" ctrlrange="-7.853981634 7.853981634" />
+    <velocity name="joint_6_velocity" joint="joint_6" kv="4.0" ctrlrange="-9.424777961 9.424777961" />
+  </actuator>
+</mujoco>

@@ -36,10 +36,13 @@ def action_chunk(actions, index, horizon=10):
     return actions[np.minimum(np.arange(index, index + horizon), len(actions) - 1)]
 
 
+DATASET_ROBOTS = {"panda-suction-demos-v1": "panda", "kr6-hybrid-demos-v1": "kr6"}
+
+
 def load_dataset(path, stride):
     manifest = json.loads((path / "manifest.json").read_text())
-    if manifest["status"] != "completed" or manifest["format"] != "panda-suction-demos-v1":
-        raise ValueError("Require a completed, identified Panda demonstration dataset")
+    if manifest["status"] != "completed" or manifest["format"] not in DATASET_ROBOTS:
+        raise ValueError("Require a completed, identified Panda or KR 6 demonstration dataset")
     episodes, splits = {}, {"train": [], "validation": []}
     seeds = {key: set() for key in splits}
     for entry in manifest["episodes"]:
@@ -87,8 +90,55 @@ def sample_refs(pools, count, rng):
             for group in (groups[int(i)] for i in rng.integers(len(groups), size=count))]
 
 
-def evaluate_pickups(policy, parameters, seeds, seconds=20):
+def evaluate_kr6_pickups(policy, seeds, out, seconds=20):
+    """KR 6 scene, same rollout protocol; a controller stop ends the episode."""
+    from episode_diagnostics import EpisodeDiagnostics
+    from kr6_card_sim import KR6CardSim
+    sim = KR6CardSim(seeds[0])
+    results = []
+    try:
+        for seed in seeds:
+            sim.physics_observer = None
+            sim.reset(seed)
+            diagnostics = EpisodeDiagnostics(sim, out)
+            sim.physics_observer = diagnostics.physics_step
+            policy.reset_seed(42)
+            actions_log = []
+            for start in range(0, round(seconds * 20), 5):
+                if sim.rsi.stop_reason:
+                    break
+                actions = policy.infer(sim.observation("Pick up the face-down card."))["actions"]
+                for action in actions[:min(5, round(seconds * 20) - start)]:
+                    sim.apply_policy_action(action)
+                    actions_log.append(action.tolist())
+                    if sim.rsi.stop_reason:
+                        break
+            result = {"seed": seed, "success": diagnostics.maximum_hold >= 2. - 1e-8,
+                      "maximum_card_clearance_m": diagnostics.maximum_clearance,
+                      "minimum_tcp_to_card_surface_m": diagnostics.minimum_distance,
+                      "maximum_continuous_valid_hold_s": diagnostics.maximum_hold,
+                      "attached_steps": diagnostics.attachment_steps,
+                      "controller_stop": sim.rsi.stop_reason, "actions": actions_log}
+            results.append(result)
+            print(json.dumps({"development_seed": seed, "success": result["success"],
+                              "clearance_mm": 1000 * result["maximum_card_clearance_m"],
+                              "closest_mm": 1000 * result["minimum_tcp_to_card_surface_m"],
+                              "controller_stop": result["controller_stop"]}), flush=True)
+    finally:
+        sim.physics_observer = None
+        sim.close()
+    return results
+
+
+def evaluate_pickups(policy, parameters, seeds, seconds=20, robot="panda", out=None):
     """Learned actions only. Scene state is exclusively reset/evaluator data."""
+    if robot == "kr6":
+        original = policy.model.weights
+        policy.model.weights = {**original, **parameters}
+        try:
+            return evaluate_kr6_pickups(policy, seeds, out, seconds)
+        finally:
+            policy.model.weights = original
     from panda_suction import PandaSuctionEnv, PandaSuctionDiagnostics
     from run_panda_card import verify_scene
     original = policy.model.weights
@@ -193,14 +243,15 @@ def main():
     rng = np.random.default_rng(args.seed)
     cache_store = OrderedDict()
     prefix_length = None
-    source_files = ["train_panda_mlx.py", "pi05_mlx.py", "collect_panda_demos.py",
-                    "panda_suction.py", "panda_card_sim.py", "card_sim.py",
-                    "run_panda_card.py", "episode_diagnostics.py"]
+    robot = DATASET_ROBOTS[data_manifest["format"]]
+    source_files = ["train_panda_mlx.py", "pi05_mlx.py", "card_sim.py", "episode_diagnostics.py"] + (
+        ["collect_kr6_demos.py", "kr6_card_sim.py", "end_effector.py", "run_kr6_card.py"] if robot == "kr6" else
+        ["collect_panda_demos.py", "panda_suction.py", "panda_card_sim.py", "run_panda_card.py"])
     for filename in source_files:
         target = args.output_dir / "source" / filename
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(filename, target)
-    provenance = {"method": "supervised flow matching; action expert only", "framework": "MLX Metal GPU",
+    provenance = {"method": "supervised flow matching; action expert only", "framework": "MLX Metal GPU", "robot": robot,
                   "base_checkpoint_manifest_sha256": sha256(args.checkpoint / "manifest.json"),
                   "dataset_manifest_sha256": sha256(args.dataset / "manifest.json"),
                   "dataset": str(args.dataset), "training_seed": args.seed,
@@ -313,7 +364,7 @@ def main():
                 candidate = args.output_dir / f"action_expert_step_{step:05d}.safetensors"
                 mx.save_safetensors(str(candidate), parameters)
                 print(json.dumps({"step":step, "status":"evaluating_learned_pickups"}), flush=True)
-                outcomes = evaluate_pickups(policy, parameters, args.development_seeds)
+                outcomes = evaluate_pickups(policy, parameters, args.development_seeds, robot=robot, out=args.output_dir)
                 if "validation_loss" not in row:
                     row["validation_loss"] = validate(parameters)
                 successes = sum(result["success"] for result in outcomes)

@@ -4,6 +4,12 @@ A prototype toward a robot arm that manipulates board-game pieces: a UR7e suctio
 
 The original UR7e simulation-to-policy pipeline runs, but none of its 14 historical controlled development episodes met the full hold criterion. The adapter is experimental; RGB centering and scripted lifting have been removed. A newer Panda + original suction-cup variant achieved one pretrained pickup in three tested placements on MLX (see below). Reliable pickup across placements remains unresolved. See the [UR7e results](docs/results.md) and [detailed seed audit](docs/archive/seed-audit.md).
 
+The hardware arm is a **KUKA KR 6 R900-2** with the [hybrid jaw + vacuum end effector](docs/end-effector.md).
+Its scene (`kr6_card_sim.py`) uses KUKA's official model and is commanded like the real
+arm: 4 ms RSI joint streaming with controller-side limit monitoring. See the
+[KR 6 guide](docs/kr6.md); `.venv-mlx/bin/mjpython view_scene.py --kr6` opens it.
+Pretrained pi0.5 scores 0/9 on it zero-shot; a first KR 6 fine-tune scores 2/9 (see the guide).
+
 ## Run
 
 For **NVIDIA / CUDA with the Panda suction cup**, run `python3.12 setup_panda_cuda.py`

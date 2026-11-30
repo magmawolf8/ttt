@@ -1,0 +1,27 @@
+{
+ "description": "ISO 9409-1-31.5 (KR 6 R900-2) to ISO 9409-1-50 (Panda interface) adapter plate",
+ "step": "end_effector/kr6_adapter/KR6_A31.5_to_A50_adapter.step",
+ "mesh": "meshes/kr6_adapter.stl",
+ "material": "6061 aluminium (assumed)",
+ "mass_kg": 0.08761000187268679,
+ "com_m": [
+  -5.708833082568636e-05,
+  3.7162579456911413e-19,
+  0.005480314143759604
+ ],
+ "fullinertia": [
+  2.4141921492768536e-05,
+  2.4062862201844583e-05,
+  4.604463169863009e-05,
+  1.2996474141813522e-21,
+  -1.2430320487577791e-08,
+  -8.909378247368149e-24
+ ],
+ "thickness_m": 0.012,
+ "diameter_m": 0.063,
+ "tool_roll_deg": 0.0,
+ "fasteners": {
+  "robot": "4x ISO 4762 M5x10 at 45/135/225/315 deg, \u00d85 h6 dowel pin at 0 deg",
+  "tool": "existing 4x DIN 7984 M6x10 (thread fully through the 12 mm plate)"
+ }
+}

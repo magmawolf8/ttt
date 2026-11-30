@@ -47,7 +47,7 @@ Replace the estimates with weighed parts when available.
 | Jaws | Two slide joints, coupled 1:1 by an equality constraint (the pinion). Travel per jaw -15 to +10 mm; opening 50 to 0 mm (20 mm as exported). Limits come from the end stops and from the pads meeting |
 | Jaw drive | Position actuator on the jaw tendon, force limited to 52 N (XL330 stall torque 0.52 N·m at 10 mm pitch radius) |
 | Vacuum pad | `eef` body at the pad face (0, 70, 56) mm, with +z along the pad normal (CAD +y). A 15 mm `cup_contact` disk and the `grip_site` TCP match the original cup interface |
-| Collision | Palm convex hull, adapter cylinder, finger and pad boxes, pad cylinders. Visual meshes do not collide |
+| Collision | Palm convex hull, adapter cylinder, finger and pad boxes, pad cylinders. Visual meshes do not collide. Contact parameters match the original scene and cup |
 
 The pad faces sideways, perpendicular to the tool axis. Picking up a face-down
 card therefore needs the flange axis horizontal, with the jaws pointing
@@ -65,6 +65,11 @@ together:
 The jaws move at the native Panda gripper's normalized rate, about 0.4 s for
 full travel. The vacuum uses the original attachment rules (`CardSim`), with
 the footprint check using this pad's 7.5 mm radius.
+
+## KUKA KR 6 R900-2
+
+The hardware arm is a KR 6 R900-2. The tool mounts unchanged on an
+ISO 9409-1-31.5 → A50 adapter plate; see the [KR 6 guide](kr6.md).
 
 ## Panda integration (`PandaHybridEnv`)
 

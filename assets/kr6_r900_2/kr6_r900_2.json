@@ -1,0 +1,121 @@
+{
+ "source": {
+  "repository": "https://github.com/kuka-ros/kuka_robot_descriptions",
+  "revision": "5ddbc41ce8726fd680bcc19562d78bcabfbdf96d",
+  "package": "kuka_agilus_support",
+  "license": "Apache-2.0"
+ },
+ "robot": "KUKA KR 6 R900-2",
+ "joints": [
+  {
+   "name": "joint_1",
+   "lower_rad": -2.967059725,
+   "upper_rad": 2.967059725,
+   "effort_nm": 334.80000000000007,
+   "max_velocity_rad_s": 6.283185307179586,
+   "max_acceleration_rad_s2": 22.79306584548506
+  },
+  {
+   "name": "joint_2",
+   "lower_rad": -3.316125575,
+   "upper_rad": 0.7853981625,
+   "effort_nm": 260.6565296761672,
+   "max_velocity_rad_s": 5.235987755982989,
+   "max_acceleration_rad_s2": 6.620770071453642
+  },
+  {
+   "name": "joint_3",
+   "lower_rad": -2.0943951,
+   "upper_rad": 2.72271363,
+   "effort_nm": 137.82737531209466,
+   "max_velocity_rad_s": 6.283185307179586,
+   "max_acceleration_rad_s2": 24.422794286227496
+  },
+  {
+   "name": "joint_4",
+   "lower_rad": -3.2288591125,
+   "upper_rad": 3.2288591125,
+   "effort_nm": 43.282069018283245,
+   "max_velocity_rad_s": 7.853981633974483,
+   "max_acceleration_rad_s2": 122.63859993489172
+  },
+  {
+   "name": "joint_5",
+   "lower_rad": -2.0943951,
+   "upper_rad": 2.0943951,
+   "effort_nm": 45.66960684399588,
+   "max_velocity_rad_s": 7.853981633974483,
+   "max_acceleration_rad_s2": 118.98874683077257
+  },
+  {
+   "name": "joint_6",
+   "lower_rad": -6.108652375,
+   "upper_rad": 6.108652375,
+   "effort_nm": 23.2939212,
+   "max_velocity_rad_s": 9.42477796076938,
+   "max_acceleration_rad_s2": 237.15063943642176
+  }
+ ],
+ "opw_parameters": {
+  "opw_kinematics_geometric_parameters": {
+   "a1": 0.025,
+   "a2": -0.025,
+   "b": 0.0,
+   "c1": 0.4,
+   "c2": 0.455,
+   "c3": 0.42,
+   "c4": 0.09
+  },
+  "opw_kinematics_joint_offsets": [
+   0.0,
+   -90.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "opw_kinematics_joint_sign_corrections": [
+   -1,
+   1,
+   1,
+   -1,
+   1,
+   -1
+  ]
+ },
+ "drive_model_estimates": {
+  "kp_nm_per_rad": [
+   40000.0,
+   48000.0,
+   11000.0,
+   600.0,
+   500.0,
+   200.0
+  ],
+  "kv_nm_s_per_rad": [
+   850.0,
+   1000.0,
+   240.0,
+   12.0,
+   10.0,
+   4.0
+  ],
+  "armature_kg_m2": [
+   0.4,
+   0.4,
+   0.2,
+   0.04,
+   0.04,
+   0.02
+  ],
+  "note": "KUKA does not publish servo gains or reflected inertia"
+ },
+ "home_rad": [
+  0.0,
+  -1.5707963267948966,
+  1.5707963267948966,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

@@ -115,6 +115,12 @@ def build_gripper(path, mount_quat="1 0 0 0"):
     sensors = add(root, "sensor")
     add(sensors, "force", name="force_ee", site="ft_frame")
     add(sensors, "torque", name="torque_ee", site="ft_frame")
+    # Same contact parameters as the original scene and suction cup, unless set above.
+    scene_defaults = ET.parse(ROOT / "assets/scene.xml").getroot().find("default/geom").attrib
+    for geom in base.iter("geom"):
+        if geom.get("group") == "0":
+            for key, value in scene_defaults.items():
+                geom.attrib.setdefault(key, value)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(root)
