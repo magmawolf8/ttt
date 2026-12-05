@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from panda_policy import SeededPolicy, load_panda_policy
+from panda_policy import SeededPolicy, load_panda_policy, peak_memory_bytes
 
 
 class RecordingPolicy:
@@ -129,6 +129,19 @@ assert not any(k == 'mlx' or k.startswith('mlx.') or k == 'pi05_mlx' for k in sy
     def test_mlx_checkpoint_cannot_silently_load_original_cuda_weights(self):
         with self.assertRaisesRegex(ValueError, "matching PyTorch export"):
             load_panda_policy("cuda", checkpoint="runs/trained/checkpoint")
+
+    def test_unknown_backend_is_rejected_by_loader_and_memory_probe(self):
+        with self.assertRaisesRegex(ValueError, "Unknown Panda policy backend: cpu"):
+            load_panda_policy("cpu")
+        with self.assertRaisesRegex(ValueError, "Unknown Panda policy backend: cpu"):
+            peak_memory_bytes("cpu")
+
+    def test_reset_seed_updates_recorded_metadata(self):
+        policy = SeededPolicy(RecordingPolicy(), {"engine": "test"}, 42)
+        self.assertEqual(policy.metadata["seed"], 42)
+        policy.reset_seed(7)
+        self.assertEqual(policy.metadata["seed"], 7)
+        self.assertEqual(policy.metadata["engine"], "test")
 
 
 if __name__ == "__main__":
