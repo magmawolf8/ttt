@@ -1,0 +1,37 @@
+# Chess-and-cards table: collect demonstrations with the scripted experts, verify them and upload.
+#
+#   sky jobs launch -n ttt-chess-collect sky/chess_collect.yaml -y
+#
+# Gates (the job fails if one is missed): at least 95% expert success per kind of task while
+# collecting, exact replay of sampled episodes, and at least 95% per kind of task for the
+# scripted baseline on the test scenes. Output: s3://$BUCKET/datasets/$DATASET/.
+name: ttt-chess-collect
+
+resources:
+  infra: aws
+  accelerators: L40S:1   # same GPU and renderer as training and evaluation
+  cpus: 8
+  disk_size: 300
+  use_spot: true
+
+workdir: .
+
+file_mounts:
+  /bucket:
+    name: ${BUCKET}
+    store: s3
+    mode: MOUNT
+
+envs:
+  BUCKET: ttt-pi05-a1f91d77
+  DATASET: chess_v1
+  SCENES: 800            # training scenes; each gives a chain of about 4.7 episodes (about 270 frames each)
+  VAL_SCENES: 16
+  OVERFIT_SCENES: 16     # single clean instructions, for the overfit check
+  MISHAP_FRACTION: 0     # share of piece tasks that start from an unrecorded missed grasp, so the data shows the recovery
+  EXPERT_BASELINE: 1
+  BASELINE_EPISODES: 50
+
+setup: bash cloud/setup.sh
+
+run: bash cloud/chess_collect.sh
