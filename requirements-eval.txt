@@ -1,0 +1,4 @@
+-r requirements.txt
+# Evaluation videos. The policy client (openpi-client) is installed from the pinned OpenPI checkout.
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
