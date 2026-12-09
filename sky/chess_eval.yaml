@@ -1,0 +1,37 @@
+# One extra closed-loop evaluation of a saved chess-and-cards checkpoint (cloud/chess_evalonly.sh),
+# for example with tool paths on more scenes than the per-checkpoint evaluation uses. Under an hour.
+#
+#   sky jobs launch -n ttt-chess-eval sky/chess_eval.yaml --env EXP=chess_lora_v1 --env STEP=15999 \
+#       --env NAME=trace --env EVAL_ARGS="--tasks move remove place --episodes-per-task 30 --videos 6" -y
+#
+# Output: s3://$BUCKET/runs/$EXP/eval/extra_step_$STEP/$NAME/, and `EXTRA ...` lines in the job log.
+name: ttt-chess-eval
+
+resources:
+  infra: aws
+  accelerators: L40S:1
+  cpus: 8
+  disk_size: 200
+  use_spot: false
+
+workdir: .
+
+file_mounts:
+  /bucket:
+    name: ${BUCKET}
+    store: s3
+    mode: MOUNT
+
+envs:
+  BUCKET: ttt-pi05-a1f91d77
+  EXP: ""
+  STEP: ""
+  CONFIG: ttt_lora
+  DATASET: chess_v1
+  STATE_INPUT: 0             # as the run was trained
+  NAME: trace
+  EVAL_ARGS: "--tasks move remove place --episodes-per-task 30 --videos 6"
+
+setup: bash cloud/setup.sh
+
+run: bash cloud/chess_evalonly.sh

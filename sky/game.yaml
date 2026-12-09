@@ -1,0 +1,31 @@
+# Long-horizon game and untrained-instruction tests for trained checkpoints (see eval_game.py).
+#
+#   sky jobs launch -n ttt-game sky/game.yaml -y
+#
+# Output: `GAME ...` and `COMPOSE ...` lines in the job log; runs/$EXP/eval/game_step_$STEP/ in the bucket.
+name: ttt-game
+
+resources:
+  infra: aws
+  accelerators: L40S:1
+  cpus: 8
+  disk_size: 200
+  use_spot: false
+
+workdir: .
+
+file_mounts:
+  /bucket:
+    name: ${BUCKET}
+    store: s3
+    mode: MOUNT
+
+envs:
+  BUCKET: ttt-pi05-a1f91d77
+  # EXP:CONFIG:STEP:DATASET:TESTS for each checkpoint
+  RUNS: "lora_v2:ttt_lora:5000:board_v1v2:game+compose expert_v2:ttt_expert:5000:board_v1v2:game+compose lora_v1:ttt_lora:7999:board_v1:compose"
+  GAME_EPISODES: 40      # scenes per test (seeds from 70000; scenes with no free line are skipped)
+
+setup: bash cloud/setup.sh
+
+run: bash cloud/game.sh

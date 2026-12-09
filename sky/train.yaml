@@ -1,0 +1,73 @@
+# Train one configuration on a collected dataset. Every saved checkpoint is uploaded and
+# evaluated in simulation while training continues (open-loop action error on validation
+# demonstrations, then closed-loop success on development scenes). At the end the best
+# development checkpoint gets the held-out evaluation and the controls.
+#
+#   sky jobs launch -n ttt-lora   sky/train.yaml --env EXP=lora_v1
+#   sky jobs launch -n ttt-expert sky/train.yaml --env EXP=expert_v1 --env CONFIG=ttt_expert --no-use-spot
+#
+# Overfit check (a pipeline test: trained on 12 clean episodes, the policy must redo those scenes):
+#   sky jobs launch -n ttt-overfit sky/train.yaml --env EXP=overfit_v1 --env DATASET=board_v1_overfit \
+#       --env STEPS=2000 --env BATCH=16 --env SAVE_INTERVAL=500 --env EVAL_TRAINING_EPISODES=1 --env FINAL_EVAL=0
+#
+# Chess-and-cards table (collected by sky/chess_collect.yaml):
+#   sky jobs launch -n ttt-chess-lora sky/train.yaml --no-use-spot --env EXP=chess_lora_v1 --env SCENE=chess \
+#       --env DATASET=chess_v1 --env DEMOS_DATASET=chess_v1 --env STEPS=16000 --env SAVE_INTERVAL=2000 \
+#       --env DEV_EPISODES=12 --env TEST_EPISODES=50 --env EXTRA_EVALS=1 --env OPEN_LOOP_EPISODES=2
+#   sky jobs launch -n ttt-chess-overfit sky/train.yaml --env EXP=chess_overfit_v1 --env SCENE=chess \
+#       --env DATASET=chess_v1_overfit --env DEMOS_DATASET=chess_v1 --env STEPS=3000 --env BATCH=16 \
+#       --env SAVE_INTERVAL=500 --env EVAL_TRAINING_EPISODES=1 --env FINAL_EVAL=0 --env OPEN_LOOP_EPISODES=1
+#
+# A preempted spot job restarts on a new instance and resumes from the newest checkpoint in the
+# bucket. Output: s3://$BUCKET/runs/$EXP/ (summary.json, train.log, eval/, checkpoints/).
+name: ttt-train
+
+resources:
+  infra: aws
+  accelerators: L40S:1
+  cpus: 8
+  disk_size: 300
+  use_spot: true
+  job_recovery:
+    max_restarts_on_errors: 1
+
+workdir: .
+
+file_mounts:
+  /bucket:
+    name: ${BUCKET}
+    store: s3
+    mode: MOUNT
+
+envs:
+  BUCKET: ttt-pi05-a1f91d77
+  EXP: ""                    # run name, required
+  CONFIG: ttt_lora           # ttt_lora | ttt_expert (see openpi_ext/ttt_openpi.py)
+  DATASET: board_v1
+  STEPS: 8000               # about 4 s per step at batch 32 on an L40S
+  BATCH: 32
+  SAVE_INTERVAL: 1000        # every saved checkpoint is evaluated
+  EVAL_DURING_TRAINING: 1    # 0: evaluate checkpoints only after training (if the GPU cannot hold both)
+  TRAIN_MEM_FRACTION: 0.74   # share of GPU memory JAX may use for training (measured need: under 33.4 GB) ...
+  SERVE_MEM_FRACTION: 0.20   # ... and for the policy server during evaluation (measured: 8.6 GB)
+  DEV_EPISODES: 25           # development scenes per task, per checkpoint (seeds from 30000)
+  TEST_EPISODES: 100         # held-out scenes per task for the final checkpoint (seeds from 40000)
+  DEMOS_DATASET: board_v1    # collection providing validation demos and reference renders
+  EVAL_TRAINING_EPISODES: 0  # 1: evaluate on the training set's own scenes (the overfit check)
+  FINAL_EVAL: 1
+  INIT_FROM: ""              # continue from a checkpoint in the bucket, e.g. runs/lora_v1/checkpoints/7999
+  NORM_FROM: ""              # ... keeping its normalization, e.g. runs/lora_v1/assets/ttt/board_v1/norm_stats.json
+  PEAK_LR: ""                # learning-rate peak (default 5e-5) and warm-up steps, for continued training
+  WARMUP: ""
+  STATE_INPUT: 0             # 1: give the model the arm state (tool position, orientation, jaws) as numbers in its prompt
+  EXTRA_EVALS: 0             # 1: also evaluate task pairs back to back and random start poses per checkpoint
+  NORM_FRAMES: 100000        # frames sampled for the normalization statistics
+  SCENE: board               # chess: the chess-and-cards table (chess_eval.py); EXTRA_EVALS then adds chains of six instructions
+  EXTRA_EPISODES: 15         # scenes for each extra evaluation per checkpoint
+  OPEN_LOOP_EPISODES: 4      # validation episodes per kind of task for the open-loop action error
+  SPLIT_EPISODES: 40         # chess, final: scenes per held-out split (seeds from 50000)
+  CHAIN_EPISODES: 40         # chess, final: chains of eight instructions (seeds from 60000)
+
+setup: bash cloud/setup.sh
+
+run: bash cloud/train.sh

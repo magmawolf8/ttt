@@ -1,84 +1,142 @@
-"""Small demonstration pipeline with episode splits and train-only statistics.
+"""Collect scripted demonstrations of the four board tasks.
 
-NPZ recordings are model-independent; state/action keys match the OpenPI LIBERO adapter.
-An adaptation experiment must recollect sufficient data and train its own normalizers.
+One episode per scene seed, tasks cycling through --tasks; or, with --chains, one to three
+tasks per scene run back to back, each saved as its own episode. Each episode is saved whole with its
+outcome; only successes are meant for training. Saved policy inputs are exactly what
+`policy_io.policy_observation` returns at inference: three images, the 8-value state and the
+instruction. Simulator state stays in the metadata.
+
+Exits with status 3 if any task's expert success rate is below --min-success.
 """
 import argparse
+import hashlib
 import json
+import multiprocessing
+from pathlib import Path
+import subprocess
+import time
 
 import numpy as np
 
-from card_sim import CardSim, ROOT
+from tasks import TASKS
+
+ROOT = Path(__file__).resolve().parent
+SOURCES = ["board_env.py", "hybrid_env.py", "end_effector.py", "tasks.py", "experts.py", "rollout.py",
+           "policy_io.py", "collect_demos.py", "assets/scene.xml", "assets/suction.json",
+           "assets/end_effector/end_effector.json"]
 
 
-def collect(seed,profile="suction_upright"):
-    sim=CardSim(seed,profile=profile)
-    card=sim.data.xpos[sim.card].copy()  # Expert only.
-    records={key:[] for key in ["image","wrist_image","state","actions","attached","suction","qpos","time"]}
-    def record_step(action):
-        obs=sim.observation()
-        records["image"].append(obs["observation/image"])
-        records["wrist_image"].append(obs["observation/wrist_image"])
-        records["state"].append(obs["observation/state"])
-        records["actions"].append(np.array(action,dtype=np.float32))
-        records["attached"].append(bool(sim.data.eq_active[sim.eq]))
-        records["suction"].append(sim.suction)
-        records["qpos"].append(sim.data.qpos[:6].copy())
-        records["time"].append(sim.data.time)
-        sim.apply_policy_action(action)
-    def go(target,steps,suction):
-        for _ in range(steps):
-            delta=(np.asarray(target)-sim.position)/.05
-            record_step([*np.clip(delta,-1,1),0,0,0,1 if suction else -1])
+def variation(seed, clean_fraction, start_fraction=None, starts="pad"):
+    """Whether this seed's episode gets execution noise and a random start pose.
+
+    By default only noisy episodes get a random start, 60% of them. With `start_fraction` the
+    start pose is drawn independently of the noise.
+    """
+    rng = np.random.default_rng([seed, 31337])
+    clean = rng.random() < clean_fraction
+    perturb = (not clean) and rng.random() < .6 if start_fraction is None else rng.random() < start_fraction
+    return {"noise": not clean, "perturb": bool(perturb), "starts": starts}
+
+
+def chain_for(seed, tasks):
+    """One to three tasks for a scene. Only the last may be a pick, since a pick ends holding the object."""
+    rng = np.random.default_rng([seed, 2718])
+    length = int(rng.choice([1, 2, 3], p=[.25, .45, .30]))
+    placing = [task for task in tasks if task in ("place_card", "move_piece")] or list(tasks)
+    chain = []
+    for index in range(length):
+        options = list(tasks) if index == length - 1 else placing
+        options = [task for task in options if task != "place_card" or "place_card" not in chain] or options
+        chain.append(str(rng.choice(options)))
+    return chain
+
+
+def work(arguments):
+    output, jobs, clean_fraction, start_fraction, starts = arguments
+    from board_env import BoardEnv  # after fork: one GL context per worker
+    from rollout import run_expert_chain
+    env = BoardEnv(0)
+    entries = []
     try:
-        go([card[0],card[1],.06],80,False)
-        go([card[0],card[1],.00035],80,True)
-        go([card[0],card[1],.00035],20,True)
-        go([card[0],card[1],.12],80,True)
-        go([card[0],card[1],.12],40,True)
-        success=bool(sim.data.eq_active[sim.eq]) and bool(sim.data.xpos[sim.card,2]>.05)
-        arrays={key:np.asarray(values) for key,values in records.items()}
-        arrays["prompt"]=np.array("Pick up the face-down card.")
-        metadata={"seed":seed,"success":success,"frames":len(arrays["actions"]),"source":"scripted expert","suction_events":sim.events,"interventions":len(sim.interventions),"config":sim.config,"simulation_profile":profile,"policy_profile":sim.policy_profile}
-        return arrays,metadata
+        for seed, chain in jobs:
+            outcomes = run_expert_chain(env, seed, chain, record=True, **variation(seed, clean_fraction, start_fraction, starts))
+            if not outcomes:
+                entries.append({"seed": seed, "task_name": chain[0], "skipped": "no valid task instance in this scene"})
+                continue
+            for result, episode in outcomes:
+                name = f"episode_{seed:07d}.npz" if len(chain) == 1 else f"episode_{seed:07d}_{result['segment']}.npz"
+                np.savez_compressed(output / name, **episode)
+                entries.append({"file": name, "task_name": result["task"]["name"], **result,
+                                "sha256": hashlib.sha256((output / name).read_bytes()).hexdigest()})
+                print(json.dumps({key: entries[-1][key] for key in ("seed", "segment", "task_name", "success", "failure", "frames")}), flush=True)
     finally:
-        sim.close()
+        env.close()
+    return entries
 
 
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--train-episodes",type=int,default=2)
-    parser.add_argument("--validation-episodes",type=int,default=1)
-    parser.add_argument("--sim-profile",default="suction_upright")
-    args=parser.parse_args()
-    out=ROOT/"datasets"/("card_smoke_"+args.sim_profile)
-    out.mkdir(parents=True,exist_ok=True)
-    manifest={"format":"NPZ arrays, one complete episode per file","control_hz":20,"source":"scripted expert with evaluator-only card pose","held_out_test_seed_start":20000,"test_seeds_collected":False,"episodes":[],"training_ready":False,"note":"Tiny pipeline validation dataset; not a sufficient adaptation dataset."}
-    training=[]
-    for split,count,base in [("train",args.train_episodes,100),("validation",args.validation_episodes,10100)]:
-        for index in range(count):
-            arrays,metadata=collect(base+index,args.sim_profile)
-            if not metadata["success"]:
-                raise RuntimeError(f"Demonstration pickup failed: {metadata}")
-            if not all(np.isfinite(arrays[key]).all() for key in ["state","actions","qpos","time"]):
-                raise RuntimeError("Invalid demonstration values")
-            if arrays["image"].shape[1:]!=(224,224,3) or arrays["actions"].shape[1:]!=(7,):
-                raise RuntimeError("Unexpected demonstration schema")
-            file=f"{split}_{index:04}.npz"
-            np.savez_compressed(out/file,**arrays)
-            metadata.update(split=split,file=file)
-            manifest["episodes"].append(metadata)
-            if split=="train":
-                training.append(arrays)
-            print(json.dumps({k:v for k,v in metadata.items() if k not in ["config","suction_events"]}),flush=True)
-    stats={}
-    for key in ["state","actions"]:
-        values=np.concatenate([episode[key] for episode in training])
-        stats[key]={"mean":values.mean(0).tolist(),"std":values.std(0).tolist(),"q01":np.quantile(values,.01,axis=0).tolist(),"q99":np.quantile(values,.99,axis=0).tolist()}
-    (out/"norm_stats.json").write_text(json.dumps({"norm_stats":stats},indent=2))
-    (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
-    print(f"Validated recordings and train-only normalizers: {out}",flush=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--episodes-per-task", type=int, required=True)
+    parser.add_argument("--seed-start", type=int, required=True)
+    parser.add_argument("--tasks", nargs="+", default=list(TASKS), choices=TASKS)
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--clean-fraction", type=float, default=.3,
+                        help="share of episodes with no execution noise and the standard start pose")
+    parser.add_argument("--starts", choices=["pad", "any"], default="pad",
+                        help="random start poses: pad down only, or also jaws down and poses in between")
+    parser.add_argument("--start-fraction", type=float,
+                        help="share of episodes with a random start pose (default: 60%% of the noisy ones)")
+    parser.add_argument("--chains", action="store_true",
+                        help="one to three tasks per scene with no reset between them, each saved as its own "
+                             "episode; --episodes-per-task then sets the approximate total (x number of tasks)")
+    parser.add_argument("--min-success", type=float, default=.95)
+    args = parser.parse_args()
+    args.output_dir.mkdir(parents=True, exist_ok=False)
+    if args.chains:
+        # About two tasks per scene on average, so half as many scenes give the same number of episodes.
+        jobs = [(seed, chain_for(seed, args.tasks))
+                for seed in range(args.seed_start, args.seed_start + args.episodes_per_task * len(args.tasks) // 2)]
+    else:
+        jobs = [(args.seed_start + index, [args.tasks[index % len(args.tasks)]])
+                for index in range(args.episodes_per_task * len(args.tasks))]
+    began = time.monotonic()
+    with multiprocessing.get_context("spawn").Pool(args.workers) as pool:
+        chunks = pool.map(work, [(args.output_dir, jobs[i::args.workers], args.clean_fraction, args.start_fraction, args.starts)
+                                 for i in range(args.workers)])
+    episodes = sorted((entry for chunk in chunks for entry in chunk), key=lambda entry: (entry["seed"], entry.get("segment", 0)))
+    summary = {}
+    for task in args.tasks:
+        attempted = [e for e in episodes if e["task_name"] == task and "skipped" not in e]
+        successes = sum(e["success"] for e in attempted)
+        failures = {}
+        for e in attempted:
+            if not e["success"]:
+                failures[e["failure"]] = failures.get(e["failure"], 0) + 1
+        summary[task] = {"attempted": len(attempted), "successes": successes,
+                         "success_rate": successes / max(1, len(attempted)), "failures": failures,
+                         "frames_in_successes": sum(e["frames"] for e in attempted if e["success"]),
+                         "skipped": sum(e["task_name"] == task and "skipped" in e for e in episodes)}
+    from board_env import BoardEnv
+    from rollout import reference_frames, renderer_name
+    env = BoardEnv(0)
+    np.savez_compressed(args.output_dir / "reference_frames.npz", **reference_frames(env))
+    renderer = renderer_name(env)
+    env.close()
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    manifest = {"format": "ttt-board-demos-v1", "control_hz": 20, "tasks": args.tasks,
+                "policy_inputs": ["image", "wrist_image", "pad_image", "state", "prompt"],
+                "actions": "robosuite OSC_POSE deltas [dx, dy, dz, rx, ry, rz] and the tool command; `actions` are "
+                           "the expert's labels, `executed` what was run (labels plus noise)",
+                "source": "scripted experts using simulator state; labels only", "seed_start": args.seed_start,
+                "clean_fraction": args.clean_fraction, "chains": args.chains, "starts": args.starts, "start_fraction": args.start_fraction, "git_commit": commit or None, "renderer": renderer,
+                "source_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in SOURCES},
+                "wall_seconds": time.monotonic() - began, "summary": summary, "episodes": episodes}
+    (args.output_dir / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    print(json.dumps(summary, indent=1))
+    if any(task["success_rate"] < args.min_success for task in summary.values()):
+        raise SystemExit(3)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()
