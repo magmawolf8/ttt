@@ -1,0 +1,29 @@
+# Infrastructure smoke test (about an hour): every stage at toy scale, plus measurements of
+# training speed, GPU memory and the zero-shot baseline. Launch from the repository root:
+#
+#   sky jobs launch -n ttt-smoke sky/smoke.yaml
+#
+# One L40S (45 GB) with 8 vCPUs is the largest GPU instance inside the 8-vCPU G quota.
+name: ttt-smoke
+
+resources:
+  infra: aws
+  accelerators: L40S:1
+  cpus: 8
+  disk_size: 200
+  use_spot: true
+
+workdir: .
+
+file_mounts:
+  /bucket:
+    name: ${BUCKET}
+    store: s3
+    mode: MOUNT
+
+envs:
+  BUCKET: ttt-pi05-a1f91d77
+
+setup: bash cloud/setup.sh
+
+run: bash cloud/smoke.sh

@@ -1,0 +1,34 @@
+# Record policy rollouts for the demo video (see demo_record.py and demo_render.py). Runs on a
+# cluster, not a managed job, so the recordings can be copied to the workstation afterwards:
+#
+#   sky launch -c ttt-video sky/demo.yaml --env EXP=lora_v2 --env STEP=5000 --env DATASET=board_v1v2 -i 60 --down -y
+#   rsync -az ttt-video:ttt_data/demo/ runs/demo_video/recordings/
+#   sky down ttt-video -y
+name: ttt-demo
+
+resources:
+  infra: aws
+  accelerators: L40S:1
+  cpus: 8
+  disk_size: 200
+  use_spot: false
+
+workdir: .
+
+file_mounts:
+  /bucket:
+    name: ${BUCKET}
+    store: s3
+    mode: MOUNT
+
+envs:
+  BUCKET: ttt-pi05-a1f91d77
+  EXP: ""                # run name, required
+  CONFIG: ttt_lora
+  STEP: ""               # checkpoint step, required
+  DATASET: board_v1      # the run's training set (names its normalization statistics)
+  SET: demo              # demo, bloopers or off_table (demo_record.py --set)
+
+setup: bash cloud/setup.sh
+
+run: bash cloud/demo.sh

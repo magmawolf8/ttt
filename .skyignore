@@ -1,0 +1,8 @@
+# Not needed on the cluster.
+/.git
+/.venv
+/runs
+/datasets
+/end_effector/
+__pycache__
+*.pyc

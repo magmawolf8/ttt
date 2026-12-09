@@ -1,0 +1,50 @@
+# Collect a demonstration dataset with the scripted experts, verify it and upload it.
+#
+#   sky jobs launch -n ttt-collect sky/collect.yaml
+#   sky jobs launch -n ttt-collect-overfit sky/collect.yaml --env DATASET=overfit \
+#       --env EPISODES_PER_TASK=3 --env VAL_EPISODES_PER_TASK=1 --env CLEAN_FRACTION=1 --env EXPERT_BASELINE=0
+#
+# Round two (chained tasks, random start poses, merged with round one):
+#   sky jobs launch -n ttt-collect sky/collect.yaml --env DATASET=board_v2 --env SEED_START=100000 \
+#       --env VAL_SEED_START=120000 --env CHAINS=1 --env STARTS=any --env START_FRACTION=0.85 \
+#       --env UNION_WITH=board_v1 --env UNION_NAME=board_v1v2 --env OVERFIT_SUBSET=0
+#
+# Gates (the job fails if one is missed): at least 95% expert success per task while
+# collecting, exact replay of sampled episodes, and at least 95/100 per task for the scripted
+# baseline on held-out scenes. Output: s3://$BUCKET/datasets/$DATASET/.
+name: ttt-collect
+
+resources:
+  infra: aws
+  accelerators: L40S:1   # same GPU and renderer as training and evaluation
+  cpus: 8
+  disk_size: 200
+  use_spot: true
+
+workdir: .
+
+file_mounts:
+  /bucket:
+    name: ${BUCKET}
+    store: s3
+    mode: MOUNT
+
+envs:
+  BUCKET: ttt-pi05-a1f91d77
+  DATASET: board_v1
+  EPISODES_PER_TASK: 200
+  VAL_EPISODES_PER_TASK: 16
+  CLEAN_FRACTION: 0.3
+  EXPERT_BASELINE: 1
+  SEED_START: 0
+  VAL_SEED_START: 20000
+  CHAINS: 0              # 1: one to three tasks per scene, no reset between them
+  STARTS: pad            # any: random start poses also jaws down or in between
+  START_FRACTION: ""     # share of episodes with a random start pose (default: 60% of noisy ones)
+  UNION_WITH: ""         # earlier datasets to merge into the training set
+  UNION_NAME: ""         # name of the merged training set (default: DATASET)
+  OVERFIT_SUBSET: 1
+
+setup: bash cloud/setup.sh
+
+run: bash cloud/collect.sh

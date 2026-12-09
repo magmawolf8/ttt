@@ -1,0 +1,38 @@
+# Generalization probes for a trained checkpoint: reworded instructions, an unseen pawn colour,
+# a distractor pawn, objects outside their training regions, lighting, table colour and camera
+# changes, and pairs of tasks run back to back (see probes.py). About 2.5 hours.
+#
+#   sky jobs launch -n ttt-probe sky/probe.yaml --env EXP=lora_v1 --env STEP=7999 -y
+#
+# Output: s3://$BUCKET/runs/$EXP/eval/probes_step_$STEP/, and `PROBE ...` lines in the job log.
+name: ttt-probe
+
+resources:
+  infra: aws
+  accelerators: L40S:1
+  cpus: 8
+  disk_size: 200
+  use_spot: false
+
+workdir: .
+
+file_mounts:
+  /bucket:
+    name: ${BUCKET}
+    store: s3
+    mode: MOUNT
+
+envs:
+  BUCKET: ttt-pi05-a1f91d77
+  EXP: ""                # run name, required
+  CONFIG: ttt_lora
+  STEP: ""               # checkpoint step, required
+  PROBE_EPISODES: 25     # scenes per task and probe (seeds from 60000)
+  SEQUENCES: 1
+  DATASET: board_v1      # the run's training set (names its normalization statistics)
+  DEMOS_DATASET: ""      # collection providing reference renders (default DATASET)
+  PROBES: ""             # subset of probes to run (default: all)
+
+setup: bash cloud/setup.sh
+
+run: bash cloud/probe.sh

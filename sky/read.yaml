@@ -1,0 +1,24 @@
+# Print evaluation breakdowns from the bucket into a job log (this machine has no AWS
+# credentials). A small CPU instance, about two minutes.
+#
+#   sky jobs launch -n ttt-read sky/read.yaml --env RUNS="lora_v1 expert_v1" -y
+name: ttt-read
+
+resources:
+  infra: aws
+  cpus: 2+
+  memory: 4+
+
+workdir: .
+
+file_mounts:
+  /bucket:
+    name: ${BUCKET}
+    store: s3
+    mode: MOUNT
+
+envs:
+  BUCKET: ttt-pi05-a1f91d77
+  RUNS: lora_v1
+
+run: python3 cloud/dump_results.py $RUNS
