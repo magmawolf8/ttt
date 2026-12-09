@@ -5,8 +5,9 @@ A robosuite environment, ready for a policy or trainer to drive:
 - Action (7 values in [-1, 1]): OSC_POSE end-effector delta [dx, dy, dz, rx, ry, rz]
   then one tool command. Positive closes the jaws and turns the vacuum on;
   zero or negative opens the jaws and turns it off.
-- Observations: robot proprioception (including the two jaw joints), the
-  `agentview` and `robot0_eye_in_hand` RGB cameras, and the vacuum state
+- Observations: robot proprioception (including the two jaw joints), the external
+  `agentview` camera and the tool's own `gripper0_wrist_cam` (jaws) and
+  `gripper0_pad_cam` (vacuum pad) RGB cameras, and the vacuum state
   (`vacuum_on`, `vacuum_attached`). Card pose is deliberately not observed.
 - Reward is 0 and success is never reported: define the task in `reward` and
   `_check_success`.
@@ -197,7 +198,8 @@ class PandaHybridEnv(SingleArmEnv):
     reset_position = np.array([.45, 0., .23])
     reset_rotation = np.diag([-1., 1., -1.])  # tool-site orientation: pad normal (z) down
 
-    def __init__(self, seed=42, camera_size=224, control_freq=20, horizon=1000):
+    def __init__(self, seed=42, camera_size=224, control_freq=20, horizon=1000,
+                 camera_names=("agentview", "gripper0_wrist_cam", "gripper0_pad_cam")):
         self.rng = np.random.default_rng(seed)
         self.vacuum = None
         self.physics_observer = None  # optional callable(env), run after every physics step
@@ -206,7 +208,7 @@ class PandaHybridEnv(SingleArmEnv):
                          controller_configs=load_controller_config(default_controller="OSC_POSE"),
                          initialization_noise=None, has_renderer=False,
                          has_offscreen_renderer=True, use_camera_obs=True,
-                         camera_names=["agentview", "robot0_eye_in_hand"],
+                         camera_names=list(camera_names),
                          camera_heights=camera_size, camera_widths=camera_size,
                          control_freq=control_freq, horizon=horizon, ignore_done=True, hard_reset=False)
         native_step = self.sim.step

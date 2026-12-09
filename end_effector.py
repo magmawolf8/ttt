@@ -11,6 +11,7 @@ arms or a plain MuJoCo arm. The vacuum pad is the `eef` body with a thin
 seal/hold rules in CardSim apply unchanged. Its +z axis is the pad normal.
 """
 import json
+import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -19,6 +20,18 @@ ASSETS = ROOT / "assets/end_effector"
 # XL330-M288-T stall torque 0.52 N m at 5 V on the 10 mm pitch-radius pinion.
 JAW_FORCE_LIMIT_N = 52.
 CONTACT_HALF_THICKNESS_M = 0.002
+# Camera poses in the CAD frame (flange origin, +z tool axis, +y pad normal, jaws along x):
+# view direction `forward` and image-up `up`, perpendicular unit vectors.
+# - wrist_cam: on the palm's rear top edge, opposite the pad, looking 40 degrees up from the palm
+#   plane across the fingertips. It sees both jaws, the gap between them and what lies beyond.
+# - pad_cam: 35 mm beside the pad along the jaw axis, 30 mm behind the pad face, looking along
+#   the pad normal and slightly under the pad. It sees the pad lip and what the pad will touch.
+_C40, _S40 = 0.766044, 0.642788
+_F = (1 + 0.35**2) ** 0.5
+CAMERAS = {
+    "wrist_cam": {"pos_m": [0., -0.048, 0.072], "forward": [0., _C40, _S40], "up": [0., -_S40, _C40], "fovy_degrees": 90},
+    "pad_cam": {"pos_m": [0.035, 0.040, 0.056], "forward": [-0.35 / _F, 1 / _F, 0.], "up": [0., 0., 1.], "fovy_degrees": 90},
+}
 
 
 def manifest():
@@ -105,6 +118,14 @@ def build_gripper(path, mount_quat="1 0 0 0"):
     add(eef, "site", name="grip_site_cylinder", pos=vec([0, 0, CONTACT_HALF_THICKNESS_M]),
         size="0.002 0.01", type="cylinder", rgba="0 1 0 0", group="1")
 
+    # Tool cameras on assumed brackets. The arm's own flange camera is useless with this tool:
+    # it sits behind the palm plate and looks into the palm block and the vacuum fitting.
+    for name, camera in {**CAMERAS, **data.get("cameras", {})}.items():
+        forward, up = camera["forward"], camera["up"]
+        right = [forward[1] * up[2] - forward[2] * up[1], forward[2] * up[0] - forward[0] * up[2],
+                 forward[0] * up[1] - forward[1] * up[0]]
+        add(base, "camera", name=name, pos=vec(camera["pos_m"]), fovy=camera["fovy_degrees"], xyaxes=vec([*right, *up]))
+
     tendon = add(add(root, "tendon"), "fixed", name="jaw_tendon")
     for side in ["left", "right"]:
         add(tendon, "joint", joint=f"jaw_{side}_joint", coef="0.5")
@@ -118,7 +139,11 @@ def build_gripper(path, mount_quat="1 0 0 0"):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(root)
-    ET.ElementTree(root).write(path, encoding="unicode")
+    # Several simulator processes build this file at once; replace it atomically so none of
+    # them can read a half-written one.
+    temporary = Path(path).with_name(f"{Path(path).name}.{os.getpid()}.tmp")
+    ET.ElementTree(root).write(temporary, encoding="unicode")
+    os.replace(temporary, path)
     return path
 
 

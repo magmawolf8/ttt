@@ -111,7 +111,7 @@ def panda(out, checks, report):
         low, high = manifest()["jaws"]["travel_per_jaw_m"]
         checks["seven_value_action_interface"] = env.action_dim == 7
         checks["observations_present"] = all(key in obs for key in [
-            "agentview_image", "robot0_eye_in_hand_image", "robot0_gripper_qpos", "robot0_eef_pos",
+            "agentview_image", "gripper0_wrist_cam_image", "gripper0_pad_cam_image", "robot0_gripper_qpos", "robot0_eef_pos",
             "vacuum_on", "vacuum_attached"]) and obs["agentview_image"].shape == (224, 224, 3)
         checks["card_pose_not_observed"] = not any("card" in key for key in obs)
         checks["reset_pad_faces_down"] = bool(np.allclose(env.vacuum.rotation[:, 2], [0, 0, -1], atol=1e-4))
